@@ -1,0 +1,28 @@
+[package]
+name = "synthorizon"
+version = "1.0.0"
+edition = "2024"
+description = "Retro landscape that dances to the music playing on your computer"
+license-file = "LICENSE"
+repository = "https://github.com/AxolotLP/Synthorizon"
+publish = false
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["glow", "wayland", "x11", "default_fonts", "accesskit"] }
+libloading = "0.9.1"
+rustfft = "6"
+
+[dev-dependencies]
+egui_kittest = { version = "0.38.1", features = ["eframe", "wgpu"] }
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[profile.dev]
+opt-level = 2
+debug = "line-tables-only"
+
+[lints.clippy]
+chunks_exact_to_as_chunks = "allow"
