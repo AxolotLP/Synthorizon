@@ -7,6 +7,7 @@ use eframe::egui_glow;
 
 use crate::analysis::State;
 use crate::audio::{Listener, Source};
+use crate::desktop::Menu;
 use crate::scene::{Colors, Renderer, Scene, THEMES, View};
 
 const NAME: &str = "Synthorizon";
@@ -31,6 +32,10 @@ pub struct App {
     moved: Instant,
     over_controls: bool,
     fullscreen: bool,
+    /// Set when there is no menu entry yet
+    menu: Option<Menu>,
+    /// Result of adding the entry and when it happened
+    added: Option<(&'static str, Instant)>,
 }
 
 impl App {
@@ -60,6 +65,8 @@ impl App {
             moved: now,
             over_controls: false,
             fullscreen: false,
+            menu: Menu::find().filter(Menu::is_missing),
+            added: None,
         }
     }
 
@@ -220,6 +227,22 @@ impl App {
                             self.strength = 1.0;
                         }
                         ui.separator();
+                        if self.menu.is_some()
+                            && ui.button("Add to app menu").clicked()
+                            && let Some(menu) = self.menu.take()
+                        {
+                            let text = match menu.add() {
+                                Ok(()) => "Added! Icon at next start",
+                                Err(_) => "Could not be added",
+                            };
+                            self.added = Some((text, Instant::now()));
+                        }
+                        if let Some((text, since)) = self.added {
+                            ui.label(text);
+                            if since.elapsed() > Duration::from_secs(6) {
+                                self.added = None;
+                            }
+                        }
                         if ui.button("Full screen (F11)").clicked() {
                             self.set_fullscreen(!self.fullscreen);
                         }
@@ -234,7 +257,7 @@ impl App {
 impl eframe::App for App {
     fn logic(&mut self, ctx: &egui::Context, _: &mut eframe::Frame) {
         self.keys();
-        if ctx.input(|i| i.pointer.velocity() != egui::Vec2::ZERO || i.pointer.any_down()) {
+        if ctx.input(|i| i.pointer.time_since_last_movement() < 0.1 || i.pointer.any_down()) {
             self.moved = Instant::now();
         }
         let dt = self.last.elapsed().as_secs_f32().min(0.1);
@@ -316,7 +339,7 @@ pub fn options() -> eframe::NativeOptions {
             .with_title(NAME)
             .with_app_id("synthorizon")
             .with_inner_size([1280.0, 720.0])
-            .with_min_inner_size([960.0, 400.0])
+            .with_min_inner_size([1000.0, 400.0])
             .with_icon(icon.unwrap_or_default()),
         ..Default::default()
     }

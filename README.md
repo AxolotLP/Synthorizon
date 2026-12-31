@@ -28,6 +28,8 @@ chmod +x Synthorizon-x86_64.AppImage
 ./Synthorizon-x86_64.AppImage
 ```
 
+The button "Add to app menu" creates a menu entry, so the app also gets its icon in the task bar.
+
 It needs PipeWire or PulseAudio, which nearly every Linux desktop uses, and a graphics card with OpenGL 3.3
 or OpenGL ES 3.0.
 
