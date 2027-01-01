@@ -7,7 +7,6 @@ use eframe::egui_glow;
 
 use crate::analysis::State;
 use crate::audio::{Listener, Source};
-use crate::desktop::Menu;
 use crate::scene::{Colors, Renderer, Scene, THEMES, View};
 
 const NAME: &str = "Synthorizon";
@@ -32,10 +31,6 @@ pub struct App {
     moved: Instant,
     over_controls: bool,
     fullscreen: bool,
-    /// Set when there is no menu entry yet
-    menu: Option<Menu>,
-    /// Result of adding the entry and when it happened
-    added: Option<(&'static str, Instant)>,
 }
 
 impl App {
@@ -65,8 +60,6 @@ impl App {
             moved: now,
             over_controls: false,
             fullscreen: false,
-            menu: Menu::find().filter(Menu::is_missing),
-            added: None,
         }
     }
 
@@ -227,22 +220,6 @@ impl App {
                             self.strength = 1.0;
                         }
                         ui.separator();
-                        if self.menu.is_some()
-                            && ui.button("Add to app menu").clicked()
-                            && let Some(menu) = self.menu.take()
-                        {
-                            let text = match menu.add() {
-                                Ok(()) => "Added! Icon at next start",
-                                Err(_) => "Could not be added",
-                            };
-                            self.added = Some((text, Instant::now()));
-                        }
-                        if let Some((text, since)) = self.added {
-                            ui.label(text);
-                            if since.elapsed() > Duration::from_secs(6) {
-                                self.added = None;
-                            }
-                        }
                         if ui.button("Full screen (F11)").clicked() {
                             self.set_fullscreen(!self.fullscreen);
                         }

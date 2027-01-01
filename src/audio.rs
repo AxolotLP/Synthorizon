@@ -5,8 +5,6 @@ use std::time::Duration;
 
 use crate::analysis::{Analyzer, RATE, State};
 
-#[cfg_attr(target_os = "linux", path = "input_linux.rs")]
-#[cfg_attr(not(target_os = "linux"), path = "input_other.rs")]
 mod input;
 use input::Input;
 

@@ -1,4 +1,4 @@
-//! Sound of the computer or the microphone on Windows and macOS.
+//! Sound of the computer or the microphone on macOS.
 use std::collections::VecDeque;
 use std::sync::{Arc, Condvar, Mutex};
 use std::time::Duration;
