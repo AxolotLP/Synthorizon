@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key><string>Synthorizon</string>
+    <key>CFBundleDisplayName</key><string>Synthorizon</string>
+    <key>CFBundleIdentifier</key><string>io.github.axolotlp.synthorizon</string>
+    <key>CFBundleExecutable</key><string>synthorizon</string>
+    <key>CFBundleIconFile</key><string>synthorizon</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>@VERSION@</string>
+    <key>CFBundleVersion</key><string>@VERSION@</string>
+    <key>LSMinimumSystemVersion</key><string>14.4</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSSupportsAutomaticGraphicsSwitching</key><true/>
+    <key>NSAudioCaptureUsageDescription</key><string>Synthorizon moves to the sound your Mac is playing. It is neither stored nor sent anywhere.</string>
+    <key>NSMicrophoneUsageDescription</key><string>Synthorizon can move to the sound of the microphone. It is neither stored nor sent anywhere.</string>
+</dict>
+</plist>
