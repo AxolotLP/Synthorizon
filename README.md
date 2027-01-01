@@ -1,5 +1,7 @@
 # Synthorizon
 
+> This branch contains only the code for Windows. It is made from the branch `main` with `packaging/only.py`.
+
 A retro landscape that dances to the music playing on your computer. Runs on Linux, Windows and macOS.
 
 ![Flying over neon mountains towards a striped sun](docs/horizon.png)
@@ -68,8 +70,11 @@ Synthorizon is written in Rust.
 The script downloads Rust and Zig into `build/` and installs nothing on your system. It needs `bash`, `curl`,
 `python3`, `desktop-file-validate` and a C compiler. For development, `cargo run` and `cargo test` are enough.
 
-The Windows and macOS versions are built with `build-windows.ps1` and `build-macos.sh` in the branches
-[`build/windows`](https://github.com/AxolotLP/Synthorizon/tree/build/windows) and [`build/macos`](https://github.com/AxolotLP/Synthorizon/tree/build/macos).
+The Windows version is built with `build-windows.ps1`, the macOS version with `build-macos.sh`, each on that system.
+
+The branch `main` contains the code for all systems. These branches contain only the code for one of them:
+[`build/linux`](https://github.com/AxolotLP/Synthorizon/tree/build/linux), [`build/windows`](https://github.com/AxolotLP/Synthorizon/tree/build/windows) and [`build/macos`](https://github.com/AxolotLP/Synthorizon/tree/build/macos).
+They are made from `main` with `packaging/only.py`.
 
 `cargo run --example pictures FOLDER` creates the pictures above.
 
