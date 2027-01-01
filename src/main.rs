@@ -1,3 +1,5 @@
+// No console window on Windows
+#![windows_subsystem = "windows"]
 use std::process::ExitCode;
 
 const HELP: &str = "\
@@ -18,6 +20,7 @@ Keys:
   Esc        leave full screen";
 
 fn main() -> ExitCode {
+    synthorizon::system::use_console();
     let arg = std::env::args().nth(1);
     let fullscreen = match arg.as_deref() {
         Some("-h" | "--help") => {
@@ -36,7 +39,7 @@ fn main() -> ExitCode {
         }
     };
     if let Err(e) = synthorizon::gui::run(fullscreen) {
-        eprintln!("Error: {e}");
+        synthorizon::system::fatal(&e);
         return ExitCode::FAILURE;
     }
     ExitCode::SUCCESS

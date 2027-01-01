@@ -95,7 +95,7 @@ fn quote(path: &Path) -> String {
     out
 }
 
-#[cfg(test)]
+#[cfg(all(test, target_os = "linux"))]
 mod tests {
     use super::*;
 
