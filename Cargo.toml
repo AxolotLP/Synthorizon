@@ -1,6 +1,6 @@
 [package]
 name = "synthorizon"
-version = "1.2.0"
+version = "1.2.1"
 edition = "2024"
 description = "Retro landscape that dances to the music playing on your computer"
 license-file = "LICENSE"
