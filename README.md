@@ -1,5 +1,7 @@
 # Synthorizon
 
+> This branch contains only the code for Linux. It is made from the branch `main` with `packaging/only.py`.
+
 A retro landscape that dances to the music playing on your computer. Runs on Linux, Windows and macOS.
 
 ![Flying over neon mountains towards a striped sun](docs/horizon.png)
